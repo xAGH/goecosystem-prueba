@@ -1,0 +1,115 @@
+// ─── Dashboard ────────────────────────────────────────────────────────────────
+// El padding del contenedor lo provee .content en main-layout.scss (2rem).
+// Este componente solo gestiona su espaciado interno.
+
+.dashboard {
+  &__header {
+    margin-bottom: 2rem;
+  }
+
+  &__title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    color: #64748b;
+  }
+
+  &__error {
+    padding: 1.25rem 1.5rem;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    color: #b91c1c;
+    font-size: 0.875rem;
+  }
+}
+
+// ─── Grid de tarjetas ─────────────────────────────────────────────────────────
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+// ─── Tarjeta de métrica ───────────────────────────────────────────────────────
+// Firma visual: borde izquierdo de 4px en el color de la métrica.
+// El número grande coloreado es el único elemento cromático; el resto es neutro.
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 1.25rem 1.25rem;
+  background: #fff;
+  border-radius: 12px;
+  // El borde izquierdo con el color de la categoría es la señal visual principal.
+  border-left: 4px solid var(--accent, #3b82f6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent, #3b82f6);
+    outline-offset: 3px;
+  }
+
+  // Alta prioridad: fondo levemente tintado — la única tarjeta que "calienta" el espacio.
+  &--urgent {
+    background: #fff8f8;
+  }
+
+  // Estado de carga: sin interacción, apagado.
+  &--skeleton {
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.45;
+
+    &:hover {
+      transform: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  // El número es el héroe: grande, pesado y en el color de la métrica.
+  &__count {
+    display: block;
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // La etiqueta es subordinada: pequeña, mayúsculas, muy discreta.
+  &__label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

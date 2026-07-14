@@ -1,0 +1,76 @@
+<section class="page">
+  <header class="page__header">
+    <a routerLink="/patients" class="page__back">← Volver a pacientes</a>
+    <div class="page__title-row">
+      <h1 class="page__title">Detalle del paciente</h1>
+      @if (patient(); as p) {
+      <div class="page__actions">
+        <a [routerLink]="['/patients', p.id, 'edit']" class="btn btn--ghost">Editar</a>
+        <button type="button" class="btn btn--danger" [disabled]="deleting()" (click)="onDelete()">
+          {{ deleting() ? 'Eliminando…' : 'Eliminar' }}
+        </button>
+      </div>
+      }
+    </div>
+  </header>
+
+  @if (loading()) {
+  <p class="page__placeholder">Cargando paciente…</p>
+  } @else if (error()) {
+  <p class="page__placeholder page__placeholder--error">
+    No se pudo cargar el paciente. Verifica la conexión e intenta de nuevo.
+  </p>
+  } @else if (patient(); as p) {
+  <div class="detail-card">
+    <div class="detail-card__header">
+      <h2 class="detail-card__name">{{ p.nombreCompleto }}</h2>
+      <span class="badge" [class.badge--alta]="p.prioridad === 'ALTA'">{{ prioridadLabel(p.prioridad) }} prioridad</span>
+    </div>
+
+    <dl class="detail-grid">
+      <div class="detail-item">
+        <dt>Documento</dt>
+        <dd>{{ tipoDocumentoLabel(p.tipoDocumento) }} · {{ p.documento }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Fecha de nacimiento</dt>
+        <dd>{{ p.fechaNacimiento }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Género</dt>
+        <dd>{{ generoLabel(p.genero) }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Teléfono</dt>
+        <dd>{{ p.telefono }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Correo</dt>
+        <dd>{{ p.correo ?? '—' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>EPS</dt>
+        <dd>{{ p.eps?.nombre ?? p.epsCodigo }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Ciudad</dt>
+        <dd>{{ p.ciudad ?? '—' }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Estado</dt>
+        <dd>{{ estadoLabel(p.estado) }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Registrado</dt>
+        <dd>{{ p.fechaCreacion | date: 'medium' }}</dd>
+      </div>
+      @if (p.fechaActualizacion) {
+      <div class="detail-item">
+        <dt>Última actualización</dt>
+        <dd>{{ p.fechaActualizacion | date: 'medium' }}</dd>
+      </div>
+      }
+    </dl>
+  </div>
+  }
+</section>

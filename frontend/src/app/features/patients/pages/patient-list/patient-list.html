@@ -1,0 +1,123 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">Pacientes</h1>
+      <p class="page__subtitle">
+        @if (total() > 0) {
+        Mostrando {{ patients().length }} de {{ total() }} paciente(s) encontrado(s)
+        } @else {
+        0 paciente(s) encontrado(s)
+        }
+      </p>
+    </div>
+    <a routerLink="/patients/new" class="btn btn--primary">Nuevo paciente</a>
+  </header>
+
+  <form class="filters" [formGroup]="filters" (ngSubmit)="applyFilters()">
+    <input
+      class="filters__input"
+      type="text"
+      formControlName="nombre"
+      placeholder="Buscar por nombre o documento…"
+    />
+
+    <select class="filters__select" formControlName="estado">
+      @for (opt of estadoOptions; track opt.value) {
+      <option [value]="opt.value">{{ opt.label }}</option>
+      }
+    </select>
+
+    <select class="filters__select" formControlName="prioridad">
+      @for (opt of prioridadOptions; track opt.value) {
+      <option [value]="opt.value">{{ opt.label }}</option>
+      }
+    </select>
+
+    <button type="submit" class="btn btn--secondary">Filtrar</button>
+    <button type="button" class="btn btn--ghost" (click)="clearFilters()">Limpiar</button>
+  </form>
+
+  @if (loading()) {
+  <p class="page__placeholder">Cargando pacientes…</p>
+  } @else if (error()) {
+  <p class="page__placeholder page__placeholder--error">
+    No se pudo cargar el listado. Verifica la conexión e intenta de nuevo.
+  </p>
+  } @else {
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Documento</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>Ciudad</th>
+          <th>Estado</th>
+          <th>Prioridad</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (patient of patients(); track patient.id) {
+        <tr>
+          <td>{{ patient.nombreCompleto }}</td>
+          <td>{{ patient.tipoDocumento }} {{ patient.documento }}</td>
+          <td>{{ patient.correo ?? '—' }}</td>
+          <td>{{ patient.telefono }}</td>
+          <td>{{ patient.ciudad ?? '—' }}</td>
+          <td>
+            <span class="badge" [class]="'badge--' + patient.estado.toLowerCase()">
+              {{ estadoLabel(patient.estado) }}
+            </span>
+          </td>
+          <td>{{ patient.prioridad }}</td>
+          <td class="table__actions">
+            <a [routerLink]="['/patients', patient.id]" class="table__link">Ver</a>
+            <a [routerLink]="['/patients', patient.id, 'edit']" class="table__link">Editar</a>
+            <button
+              type="button"
+              class="table__link table__link--danger"
+              [disabled]="deletingId() === patient.id"
+              (click)="onDelete(patient)"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="8" class="table__empty">
+            No hay pacientes para este criterio.
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (total() > 0) {
+  <nav class="pagination">
+    <button
+      type="button"
+      class="btn btn--ghost"
+      [disabled]="page() === 1"
+      (click)="goToPage(page() - 1)"
+    >
+      Anterior
+    </button>
+
+    <span class="pagination__info">Página {{ page() }} de {{ totalPages() }}</span>
+
+    <button
+      type="button"
+      class="btn btn--ghost"
+      [disabled]="page() === totalPages()"
+      (click)="goToPage(page() + 1)"
+    >
+      Siguiente
+    </button>
+  </nav>
+  }
+  }
+</section>

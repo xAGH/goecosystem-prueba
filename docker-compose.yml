@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: goecosystem-postgres
+    environment:
+      POSTGRES_USER: goecosystem
+      POSTGRES_PASSWORD: goecosystem
+      POSTGRES_DB: goecosystem
+    volumes:
+      - goecosystem-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goecosystem -d goecosystem"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    image: xagh/goecosystem-test-backend
+    container_name: goecosystem-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      CORS_ORIGIN: "*"
+      DATABASE_URL: postgresql://goecosystem:goecosystem@postgres:5432/goecosystem
+      JWT_SECRET: dae23f6446df15f4fb8daa95abeb2f05
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: xagh/goecosystem-test-frontend
+    container_name: goecosystem-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  goecosystem-data:

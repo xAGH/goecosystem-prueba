@@ -1,0 +1,120 @@
+<section class="page">
+  <header class="page__header">
+    <a routerLink="/patients" class="page__back">← Volver a pacientes</a>
+    <h1 class="page__title">{{ isEdit() ? 'Editar paciente' : 'Nuevo paciente' }}</h1>
+  </header>
+
+  @if (loading()) {
+  <p class="page__placeholder">Cargando datos del paciente…</p>
+  } @else {
+  <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form__grid">
+      <div class="form-group">
+        <label for="tipoDocumento">Tipo de documento</label>
+        <select id="tipoDocumento" formControlName="tipoDocumento">
+          @for (opt of tipoDocumentoOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="documento">Documento</label>
+        <input id="documento" type="text" formControlName="documento" placeholder="Número de documento" />
+        @if (form.controls.documento.invalid && form.controls.documento.touched) {
+        <span class="form-group__error">El documento es obligatorio (máx. 20 caracteres).</span>
+        }
+      </div>
+
+      <div class="form-group form-group--span2">
+        <label for="nombreCompleto">Nombre completo</label>
+        <input
+          id="nombreCompleto"
+          type="text"
+          formControlName="nombreCompleto"
+          placeholder="Nombre y apellidos"
+        />
+        @if (form.controls.nombreCompleto.invalid && form.controls.nombreCompleto.touched) {
+        <span class="form-group__error">El nombre completo es obligatorio.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="fechaNacimiento">Fecha de nacimiento</label>
+        <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" />
+        @if (form.controls.fechaNacimiento.invalid && form.controls.fechaNacimiento.touched) {
+        <span class="form-group__error">La fecha de nacimiento es obligatoria.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="genero">Género</label>
+        <select id="genero" formControlName="genero">
+          @for (opt of generoOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" type="text" formControlName="telefono" placeholder="Número de contacto" />
+        @if (form.controls.telefono.invalid && form.controls.telefono.touched) {
+        <span class="form-group__error">El teléfono es obligatorio.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" formControlName="correo" placeholder="correo@ejemplo.com" />
+        @if (form.controls.correo.invalid && form.controls.correo.touched) {
+        <span class="form-group__error">Ingresa un correo válido.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="epsCodigo">EPS</label>
+        <select id="epsCodigo" formControlName="epsCodigo">
+          <option value="" disabled>Selecciona una EPS</option>
+          @for (eps of epsList(); track eps.codigo) {
+          <option [value]="eps.codigo">{{ eps.nombre }}</option>
+          }
+        </select>
+        @if (form.controls.epsCodigo.invalid && form.controls.epsCodigo.touched) {
+        <span class="form-group__error">Selecciona la EPS del paciente.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="ciudad">Ciudad</label>
+        <input id="ciudad" type="text" formControlName="ciudad" placeholder="Ciudad de residencia" />
+      </div>
+
+      <div class="form-group">
+        <label for="prioridad">Prioridad</label>
+        <select id="prioridad" formControlName="prioridad">
+          @for (opt of prioridadOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="estado">Estado</label>
+        <select id="estado" formControlName="estado">
+          @for (opt of estadoOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form__actions">
+      <a routerLink="/patients" class="btn btn--ghost">Cancelar</a>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Guardando…' : isEdit() ? 'Guardar cambios' : 'Crear paciente' }}
+      </button>
+    </div>
+  </form>
+  }
+</section>

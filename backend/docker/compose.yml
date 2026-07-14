@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: go-ecosystem-postgres
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
+    restart: always
+
+volumes:
+  go-ecosystem-data:

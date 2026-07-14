@@ -1,0 +1,26 @@
+.page {
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__back {
+    display: inline-block;
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  &__placeholder {
+    color: #64748b;
+  }
+}

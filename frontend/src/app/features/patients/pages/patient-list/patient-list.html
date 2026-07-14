@@ -1,0 +1,56 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">Pacientes</h1>
+      <p class="page__subtitle">{{ filterLabel() }}</p>
+    </div>
+    <a routerLink="/patients/new" class="btn btn--primary">Nuevo paciente</a>
+  </header>
+
+  @if (loading()) {
+  <p class="page__placeholder">Cargando pacientes…</p>
+  } @else if (error()) {
+  <p class="page__placeholder page__placeholder--error">
+    No se pudo cargar el listado. Verifica la conexión e intenta de nuevo.
+  </p>
+  } @else {
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Documento</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>Ciudad</th>
+          <th>Estado</th>
+          <th>Prioridad</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (patient of patients(); track patient.id) {
+        <tr>
+          <td>{{ patient.nombreCompleto }}</td>
+          <td>{{ patient.tipoDocumento }} {{ patient.documento }}</td>
+          <td>{{ patient.correo }}</td>
+          <td>{{ patient.telefono }}</td>
+          <td>{{ patient.ciudad }}</td>
+          <td>{{ patient.estado }}</td>
+          <td>{{ patient.prioridad }}</td>
+          <td class="table__actions">
+            <a [routerLink]="['/patients', patient.id]" class="table__link">Ver</a>
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="8" class="table__empty">
+            No hay pacientes para este criterio.
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</section>

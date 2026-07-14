@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TipoDocumento {
+  CC
+  TI
+  CE
+  PA
+}
+
+enum Genero {
+  MASCULINO
+  FEMENINO
+  OTRO
+  PREFIERE_NO_INFORMAR
+}
+
+enum Prioridad {
+  ALTA
+  MEDIA
+  BAJA
+}
+
+enum EstadoPaciente {
+  PENDIENTE
+  EN_ATENCION
+  ATENDIDO
+}
+
+enum RolUsuario {
+  ADMIN
+  OPERADOR
+}
+
+model Eps {
+  codigo    String     @id @db.VarChar(10)
+  nombre    String     @db.VarChar(100)
+  pacientes Paciente[]
+
+  @@map("eps")
+}
+
+model Paciente {
+  id              Int            @id @default(autoincrement())
+  tipoDocumento   TipoDocumento  @map("tipo_documento")
+  documento       String         @unique @db.VarChar(20)
+  nombreCompleto  String         @map("nombre_completo") @db.VarChar(150)
+  fechaNacimiento DateTime       @map("fecha_nacimiento") @db.Date
+  genero          Genero
+  telefono        String         @db.VarChar(20)
+  correo          String?        @db.VarChar(150)
+  eps             Eps            @relation(fields: [epsCodigo], references: [codigo])
+  epsCodigo       String         @map("eps_codigo") @db.VarChar(10)
+  ciudad          String?        @db.VarChar(80)
+  prioridad       Prioridad
+  estado          EstadoPaciente
+
+  fechaCreacion      DateTime  @default(now()) @map("fecha_creacion") @db.Timestamptz
+  fechaActualizacion DateTime? @updatedAt @map("fecha_actualizacion") @db.Timestamptz
+
+  @@unique([tipoDocumento, documento])
+  @@map("pacientes")
+}
+
+model Usuario {
+  id           Int        @id @default(autoincrement())
+  usuario      String     @unique @db.VarChar(50)
+  nombre       String     @db.VarChar(100)
+  rol          RolUsuario
+  activo       Boolean    @default(true)
+  passwordHash String     @map("password_hash") @db.VarChar(100)
+
+  @@map("usuarios")
+}

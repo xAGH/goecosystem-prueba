@@ -1,0 +1,33 @@
+<section class="dashboard">
+  <header class="dashboard__header">
+    <h1 class="dashboard__title">Panel de indicadores</h1>
+    <p class="dashboard__subtitle">Estado actual de la atención de pacientes</p>
+  </header>
+
+  @if (loading()) {
+  <div class="metrics-grid">
+    @for (card of cards; track card.id) {
+    <div class="metric-card metric-card--skeleton" [style.--accent]="card.accent">
+      <span class="metric-card__count">—</span>
+      <span class="metric-card__label">{{ card.label }}</span>
+    </div>
+    }
+  </div>
+  } @else if (error()) {
+  <div class="dashboard__error">
+    No se pudieron cargar los indicadores. Verifica la conexión e intenta de nuevo.
+  </div>
+  } @else {
+  <div class="metrics-grid">
+    @for (card of cards; track card.id) {
+    <a class="metric-card" [class.metric-card--urgent]="card.urgent" [style.--accent]="card.accent"
+      routerLink="/patients" [queryParams]="card.queryParams">
+      <span class="metric-card__count" [style.color]="card.accent">
+        {{ count(card) }}
+      </span>
+      <span class="metric-card__label">{{ card.label }}</span>
+    </a>
+    }
+  </div>
+  }
+</section>
